@@ -5,20 +5,19 @@
 #define DHTTYPE DHT11   
 
 DHT dht(DHTPIN, DHTTYPE); //tao doi tuong cam bien
-
-
 void setup() {
   Serial.begin(9600);  
   dht.begin();         
 }
 
+//abc
 void loop() {
   delay(2000); 
   float h = dht.readHumidity();
   float t = dht.readTemperature();
 
   if (isnan(h) || isnan(t)) {
-    Serial.println("Lỗi: Không thể đọc từ cảm biến DHT11!");
+    Serial.println("Lỗi: Không thể đọc từ DHT11!");
     return;
   }
 
